@@ -6,7 +6,7 @@ import (
 	"net"
 )
 
-func main() {
+func main444() {
 	// 指定服务器 通信协议、IP地址、port端口号。创建一个用于监听的 socket
 	listener,err := net.Listen("tcp","127.0.0.1:8000")
 	if err!=nil {
@@ -36,6 +36,8 @@ func main() {
 		fmt.Println("conn.Read err:",err)
 		return
 	}
+
+	conn.Write(buf[:n]) // 读多少，写多少
 
 	// 处理数据一一 打印
 	fmt.Println("服务端读到数据:",string(buf[:n]))
